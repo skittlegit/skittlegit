@@ -27,7 +27,7 @@
   <text x="406" y="230" font-size="10" letter-spacing="1.5" fill="#6e7681">STARS</text>
   <text x="579" y="208" font-size="30" fill="#f0f6fc" id="contrib_data">26</text>
   <text x="579" y="230" font-size="10" letter-spacing="1.5" fill="#6e7681">CONTRIBUTED</text>
-  <text x="752" y="208" font-size="30" fill="#f0f6fc" id="follower_data">19</text>
+  <text x="752" y="208" font-size="30" fill="#f0f6fc" id="follower_data">20</text>
   <text x="752" y="230" font-size="10" letter-spacing="1.5" fill="#6e7681">FOLLOWERS</text>
 
   <rect x="60" y="248" width="865" height="1" fill="#21262d"/>
