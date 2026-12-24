@@ -9,7 +9,7 @@
 
   <!-- identity -->
   <text x="60" y="112" font-size="38" font-weight="bold" fill="#f0f6fc" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Deepak Aeleni</text>
-  <text x="60" y="138" font-size="14" fill="#c9d1d9" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Full-stack &amp; Machine Learning Developer</text>
+  <text x="60" y="138" font-size="14" fill="#c9d1d9" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Software Development Engineer</text>
 
   <rect x="60" y="160" width="865" height="1" fill="#21262d"/>
 
