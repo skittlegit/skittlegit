@@ -1,13 +1,11 @@
-name: README build
+name: Update profile card
 
 on:
   push:
     branches:
       - main
     paths-ignore:
-      - "cache/**"
-      - "dark-mode.svg"
-      - "light-mode.svg"
+      - "card/**"
   schedule:
     - cron: "0 4 * * *" # Runs at 04:00 UTC every day
   workflow_dispatch:
@@ -35,12 +33,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: .github/cache/requirements.txt
+          cache-dependency-path: requirements.txt
 
       - name: Install dependencies
-        run: python -m pip install --disable-pip-version-check -r .github/cache/requirements.txt
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
 
-      - name: Update README file
+      - name: Draw the card
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
           USER_NAME: ${{ secrets.USER_NAME }}
@@ -53,7 +51,7 @@ jobs:
 
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git add -- dark-mode.svg light-mode.svg cache/
+          git add -- card/
 
           if git diff --cached --quiet; then
             echo "No changes to commit"

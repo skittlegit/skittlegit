@@ -1,6 +1,10 @@
-<a href="https://github.com/skittlegit/skittlegit">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="dark-mode.svg">
-    <img alt="Deepak's GitHub Profile README" src="light-mode.svg">
-  </picture>
+<a href="https://bydeepak.com">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="card/dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="card/light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="card/dark.svg">
+  <img alt="Deepak Aeleni, Software Development Engineer. Opens bydeepak.com" src="card/light.svg" width="100%">
+</picture>
 </a>
+
+[bydeepak.com](https://bydeepak.com) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/deepakaeleni) &nbsp;·&nbsp; [Email](mailto:deepakrdy7@gmail.com)
