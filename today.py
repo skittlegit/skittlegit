@@ -1,8 +1,10 @@
 """Redraw the profile card with the latest numbers from the GitHub API."""
+import http.client
+import json
 import os
 import time
-
-import requests
+import urllib.error
+import urllib.request
 
 import card
 
@@ -11,6 +13,7 @@ import card
 ACCESS_TOKEN = os.environ.get('ACCESS_TOKEN')
 USER_NAME = os.environ.get('USER_NAME', 'skittlegit')
 
+API_URL = 'https://api.github.com/graphql'
 ATTEMPTS = 3
 RETRYABLE = {429, 500, 502, 503, 504}
 
@@ -42,23 +45,24 @@ query($login: String!, $id: ID!, $cursor: String) {
 
 def graphql(query, **variables):
     """Run a GraphQL query, retrying network failures and temporary errors."""
+    request = urllib.request.Request(
+        API_URL,
+        data=json.dumps({'query': query, 'variables': variables}).encode(),
+        headers={'Authorization': f'Bearer {ACCESS_TOKEN}', 'Content-Type': 'application/json'},
+    )
     for attempt in range(1, ATTEMPTS + 1):
         try:
-            response = requests.post(
-                'https://api.github.com/graphql',
-                json={'query': query, 'variables': variables},
-                headers={'Authorization': f'Bearer {ACCESS_TOKEN}'},
-                timeout=30,
-            )
-            if response.status_code not in RETRYABLE or attempt == ATTEMPTS:
-                break
-        except requests.RequestException:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                body = json.load(response)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code not in RETRYABLE or attempt == ATTEMPTS:
+                raise
+        except (OSError, http.client.HTTPException):
             if attempt == ATTEMPTS:
                 raise
         time.sleep(2 ** attempt)
 
-    response.raise_for_status()
-    body = response.json()
     if body.get('errors'):
         raise RuntimeError(f"GitHub returned errors: {body['errors']}")
     return body['data']
